@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дом Семейного Наследия — Сообщество семей во Владивостоке</title>
+  <meta name="description" content="Сохраняем историю вашей семьи в живых встречах и традициях во Владивостоке: фамильные деревья, интервью «Голос ребёнка», семейные круги и приватный цифровой архив." />
+
+  <!-- Google Fonts: Cormorant Garamond & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            linen: '#F2ECE2',
+            surface: '#FFFFFF',
+            ink: '#26221F',
+            muted: '#635C56',
+            forest: '#2E5339',
+            forestHover: '#23412C',
+            amberWarm: '#C67D4B',
+            hairline: '#E5DDD0',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          maxWidth: {
+            container: '1200px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-linen: #F2ECE2;
+      --ink-primary: #26221F;
+      --ink-muted: #635C56;
+      --accent-forest: #2E5339;
+      --accent-amber: #C67D4B;
+      --border-hairline: #E5DDD0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Manrope', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Editorial image frame */
+    .photo-slot {
+      position: relative;
+      overflow: hidden;
+      background-color: #EDE6DA;
+      background-image: radial-gradient(circle at 20% 20%, rgba(198, 125, 75, 0.12), transparent 55%),
+                        radial-gradient(circle at 80% 80%, rgba(46, 83, 57, 0.10), transparent 55%);
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-slot:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Subtle waveform animation for «Голос ребёнка» demo */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+
+    .wave-bar {
+      transform-origin: bottom;
+      transition: background-color 0.2s ease;
+    }
+
+    .playing .wave-bar {
+      animation: wavePulse 0.9s ease-in-out infinite;
+    }
+
+    /* Accordion smooth transition */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-icon {
+      transition: transform 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(12px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.active .modal-panel {
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CCB9;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-forest/15 selection:text-forest">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header id="site-header" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#top" onclick="switchView('home')" class="flex flex-col leading-tight group shrink-0">
+        <span class="font-display text-2xl sm:text-[26px] font-semibold text-ink tracking-tight group-hover:text-forest transition-colors">
+          Дом Семейного Наследия
+        </span>
+        <span class="text-xs text-muted font-normal">Владивосток</span>
+      </a>
+
+      <!-- Desktop Navigation (5 items per TZ) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink/85" aria-label="Основная навигация">
+        <a href="#about" onclick="navigateToSection('about')" class="hover:text-forest transition-colors py-2">О Доме</a>
+        <a href="#formats" onclick="navigateToSection('formats')" class="hover:text-forest transition-colors py-2">Форматы</a>
+        <a href="#events" onclick="navigateToSection('events')" class="hover:text-forest transition-colors py-2">Расписание</a>
+        <a href="#pricing" onclick="navigateToSection('pricing')" class="hover:text-forest transition-colors py-2">Тарифы</a>
+        <button type="button" onclick="switchView('family')" class="hover:text-forest transition-colors py-2 text-left">
+          Семейная страница
+        </button>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden lg:flex items-center gap-3 shrink-0">
+        <button type="button" onclick="openModal('login-modal')" class="px-4 py-2.5 text-sm font-medium text-ink hover:text-forest transition-colors rounded-md">
+          Войти
+        </button>
+        <button type="button" onclick="navigateToSection('events')" class="px-5 py-2.5 text-sm font-medium bg-forest text-white hover:bg-forestHover transition-colors rounded-md">
+          Стать гостем
+        </button>
+      </div>
+
+      <!-- Mobile Burger Button -->
+      <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 text-ink hover:text-forest rounded-md border border-hairline" aria-label="Открыть меню" aria-expanded="false">
+        <svg id="burger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-paper border-b border-hairline px-4 pt-4 pb-6 space-y-4">
+      <nav class="flex flex-col space-y-1 text-base font-medium">
+        <a href="#about" onclick="mobileNavTo('about')" class="py-2.5 px-2 rounded hover:bg-linen">О Доме</a>
+        <a href="#formats" onclick="mobileNavTo('formats')" class="py-2.5 px-2 rounded hover:bg-linen">Форматы</a>
+        <a href="#events" onclick="mobileNavTo('events')" class="py-2.5 px-2 rounded hover:bg-linen">Расписание</a>
+        <a href="#pricing" onclick="mobileNavTo('pricing')" class="py-2.5 px-2 rounded hover:bg-linen">Тарифы</a>
+        <button type="button" onclick="toggleMobileMenu(); switchView('family')" class="py-2.5 px-2 rounded hover:bg-linen text-left">
+          Семейная страница
+        </button>
+      </nav>
+      <div class="pt-3 border-t border-hairline grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" onclick="toggleMobileMenu(); openBotModal('Telegram')" class="w-full py-3 px-4 bg-surface border border-hairline rounded-md text-sm font-medium text-ink flex items-center justify-center gap-2">
+          <span>Войти через Telegram</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu(); openBotModal('MAX')" class="w-full py-3 px-4 bg-surface border border-hairline rounded-md text-sm font-medium text-ink flex items-center justify-center gap-2">
+          <span>Войти через MAX</span>
+        </button>
+        <button type="button" onclick="mobileNavTo('events')" class="sm:col-span-2 w-full py-3 px-4 bg-forest text-white rounded-md text-sm font-medium">
+          Стать гостем
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <main id="home-view">
+    <div id="top"></div>
+
+    <!-- 1. HERO BLOCK (Asymmetric 12-column editorial layout) -->
+    <section class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Content (7 cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 text-sm text-forest font-medium bg-forest/8 px-3.5 py-1.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-forest"></span>
+            <span>Сообщество семей во Владивостоке</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[58px] font-semibold text-ink leading-[1.08]">
+            Сохраняем историю вашей семьи в живых встречах и традициях
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-[56ch]">
+            Вместе сажаем фамильные деревья, записываем интервью «Голос ребёнка на всю жизнь», встречаем рассветы у моря и собираем тёплый приватный архив вашей семьи.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <button type="button" onclick="navigateToSection('events')" class="px-7 py-3.5 bg-forest text-white text-sm sm:text-base font-medium rounded-md hover:bg-forestHover transition-colors text-center">
+              Выбрать событие как гость
+            </button>
+            <button type="button" onclick="navigateToSection('pricing')" class="px-7 py-3.5 bg-transparent border border-ink/25 text-ink text-sm sm:text-base font-medium rounded-md hover:border-forest hover:text-forest transition-colors text-center">
+              Смотреть тарифы
+            </button>
+          </div>
+
+          <!-- Quiet factual anchors -->
+          <div class="pt-6 border-t border-hairline grid grid-cols-3 gap-4 max-w-lg">
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-semibold text-ink">5 форматов</div>
+              <div class="text-xs sm:text-sm text-muted mt-0.5">живых встреч и артефактов</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-semibold text-ink">1 профиль</div>
+              <div class="text-xs sm:text-sm text-muted mt-0.5">единый для сайта и ботов</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-semibold text-ink">100% приватно</div>
+              <div class="text-xs sm:text-sm text-muted mt-0.5">архив только для близких</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Framed Photograph (5 cols) -->
+        <div class="lg:col-span-5">
+          <figure class="bg-surface p-3 sm:p-4 border border-hairline rounded-md">
+            <div class="photo-slot aspect-[4/5] rounded-sm" data-photo-slot="hero">
+              <!-- Editorial SVG placeholder until local photos are loaded -->
+              <div class="photo-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                <svg class="w-16 h-16 text-forest/35 mb-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M32 54V22" stroke-linecap="round"/>
+                  <path d="M32 34C24 34 18 28 18 20C25 20 31 24 32 31" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M32 28C40 28 46 22 46 14C39 14 33 18 32 25" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M14 54H50" stroke-linecap="round"/>
+                  <circle cx="48" cy="14" r="4" stroke="rgba(198,125,75,0.6)"/>
+                </svg>
+                <span class="font-display text-xl text-ink/75">Живой кадр сообщества</span>
+                <span class="text-xs text-muted mt-1 max-w-[24ch]">Нажмите «Загрузить фото из архива» справа внизу, чтобы подставить ваши фото</span>
+              </div>
+            </div>
+            <figcaption class="pt-3 flex items-center justify-between text-xs sm:text-sm text-muted">
+              <span>Рассветная встреча у моря, Владивосток</span>
+              <span class="text-amberWarm font-medium">Архив Дома</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. «ЧТО ПРОИСХОДИТ В ДОМЕ» (5 Formats, asymmetric 2+3 editorial layout) -->
+    <section id="formats" class="bg-linen/70 border-y border-hairline py-16 lg:py-24">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-ink leading-tight">
+            Что происходит в Доме
+          </h2>
+          <p class="text-base text-muted mt-3 leading-relaxed">
+            Каждая встреча продумана так, чтобы семья провела время без экранов и унесла с собой осязаемую память — запись голоса, фотографию, традицию или живое дерево.
+          </p>
+        </div>
+
+        <!-- Top 2 Featured Formats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <!-- Format 1 -->
+          <article onclick="openFormatModal(0)" class="group cursor-pointer bg-surface border border-hairline rounded-md overflow-hidden flex flex-col hover:border-forest/50 transition-colors">
+            <div class="photo-slot aspect-[16/10]" data-photo-slot="format-0">
+              <div class="photo-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                <svg class="w-12 h-12 text-forest/40 mb-2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M24 40V18M24 26c-6 0-10-4-10-10 5 0 9 3 10 8M24 22c6 0 10-4 10-10-5 0-9 3-10 8M12 40h24" stroke-linecap="round"/>
+                </svg>
+                <span class="text-xs text-muted">Фото: посадка фамильного дерева</span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl sm:text-[28px] font-semibold text-ink group-hover:text-forest transition-colors">
+                  Фамильные деревья
+                </h3>
+                <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+                  Вместе с детьми сажаем именное дерево вашей семьи, закрепляем табличку и возвращаемся к нему из сезона в сезон.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-sm font-medium text-forest">
+                <span>Подробнее о формате</span>
+                <span class="text-xs text-muted font-normal">Офлайн во Владивостоке</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Format 2 -->
+          <article onclick="openFormatModal(1)" class="group cursor-pointer bg-surface border border-hairline rounded-md overflow-hidden flex flex-col hover:border-forest/50 transition-colors">
+            <div class="photo-slot aspect-[16/10]" data-photo-slot="format-1">
+              <div class="photo-placeholder w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                <svg class="w-12 h-12 text-amberWarm/55 mb-2" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <rect x="19" y="10" width="10" height="18" rx="5"/>
+                  <path d="M13 24a11 11 0 0 0 22 0M24 35v6M18 41h12" stroke-linecap="round"/>
+                </svg>
+                <span class="text-xs text-muted">Фото: запись интервью с ребёнком</span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl sm:text-[28px] font-semibold text-ink group-hover:text-forest transition-colors">
+                  «Голос ребёнка на всю жизнь»
+                </h3>
+                <p class="text-sm sm:text-base text-muted mt-2 leading-relaxed">
+                  Тёплая студийная или выездная запись интервью с детьми: о чём они мечтают, кого любят и как видят мир именно сейчас.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-hairline flex items-center justify-between text-sm font-medium text-forest">
+                <span>Подробнее о формате</span>
+                <span class="text-xs text-muted font-normal">Сохраняется в архив семьи</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom 3 Formats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Format 3 -->
+          <article onclick="openFormatModal(2)" class="group cursor-pointer bg-surface border border-hairline rounded-md overflow-hidden flex flex-col hover:border-forest/50 transition-colors">
+            <div class="photo-slot aspect-[16/10]" data-photo-slot="format-2">
+              <div class="photo-placeholder w-full h-full flex flex-col items-center justify-center p-5 text-center">
+                <span class="text-xs text-muted">Фото: рассветные встречи и лагеря</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-ink group-hover:text-forest transition-colors">
+                  Семейные круги, рассветы и лагеря
+                </h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                  Утренние встречи у моря, сезонные праздники и выездные семейные лагеря в кругу близких по ценностям людей.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-hairline text-sm font-medium text-forest">
+                Подробнее о формате
+              </div>
+            </div>
+          </article>
+
+          <!-- Format 4 -->
+          <article onclick="openFormatModal(3)" class="group cursor-pointer bg-surface border border-hairline rounded-md overflow-hidden flex flex-col hover:border-forest/50 transition-colors">
+            <div class="photo-slot aspect-[16/10]" data-photo-slot="format-3">
+              <div class="photo-placeholder w-full h-full flex flex-col items-center justify-center p-5 text-center">
+                <span class="text-xs text-muted">Фото: семейные книги и фильмы</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-ink group-hover:text-forest transition-colors">
+                  Семейные книги и фильмы
+                </h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                  Помогаем собрать фотографии, рассказы старшего поколения и кадры со встреч в печатную книгу или документальный фильм.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-hairline text-sm font-medium text-forest">
+                Подробнее о формате
+              </div>
+            </div>
+          </article>
+
+          <!-- Format 5 -->
+          <article onclick="openFormatModal(4)" class="group cursor-pointer bg-surface border border-hairline rounded-md overflow-hidden flex flex-col hover:border-forest/50 transition-colors">
+            <div class="photo-slot aspect-[16/10]" data-photo-slot="format-4">
+              <div class="photo-placeholder w-full h-full flex flex-col items-center justify-center p-5 text-center">
+                <span class="text-xs text-muted">Фото: еженедельные практики</span>
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-ink group-hover:text-forest transition-colors">
+                  Еженедельные практики в боте
+                </h3>
+                <p class="text-sm text-muted mt-2 leading-relaxed">
+                  Каждую неделю резиденты получают короткую статью о традициях и простое задание на вечер для всей семьи.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-hairline text-sm font-medium text-forest">
+                Подробнее о формате
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. «КАК ЭТО РАБОТАЕТ» (4-Step Sequence) -->
+    <section class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="max-w-2xl mb-12">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-ink leading-tight">
+          Как устроено участие
+        </h2>
+        <p class="text-base text-muted mt-3">
+          Без сложных анкет и лишних шагов — сайт и боты в Telegram и MAX работают как единая система.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-hairline pt-10">
+        <div class="space-y-3">
+          <div class="font-display text-4xl font-semibold text-amberWarm">01</div>
+          <h3 class="font-display text-2xl font-semibold text-ink">Выбираете встречу или тариф</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Можно прийти гостем на одно понятное событие или сразу оформить ежемесячный абонемент резидента.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="font-display text-4xl font-semibold text-amberWarm">02</div>
+          <h3 class="font-display text-2xl font-semibold text-ink">Регистрируетесь за 1 минуту</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Входите через привычный мессенджер — Telegram или MAX. Одна семья получает один общий профиль.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="font-display text-4xl font-semibold text-amberWarm">03</div>
+          <h3 class="font-display text-2xl font-semibold text-ink">Приходите на события</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Бот заранее напомнит о встрече, подскажет, что взять с собой, и автоматически учтёт остаток посещений.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="font-display text-4xl font-semibold text-amberWarm">04</div>
+          <h3 class="font-display text-2xl font-semibold text-ink">Пополняете семейный архив</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Фотографии, записи голоса детей, семейное дерево и традиции бережно собираются на вашей закрытой странице.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. «БЛИЖАЙШИЕ СОБЫТИЯ» (Interactive Schedule) -->
+    <section id="events" class="bg-linen/70 border-y border-hairline py-16 lg:py-24">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-xl">
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-ink leading-tight">
+              Ближайшие события во Владивостоке
+            </h2>
+            <p class="text-base text-muted mt-3">
+              Выберите встречу, чтобы познакомиться с Домом как гость, или запишитесь по действующему абонементу.
+            </p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Фильтр расписания">
+            <button type="button" data-filter="all" onclick="filterEvents('all')" class="event-filter-btn px-4 py-2 text-sm font-medium rounded-md border border-forest bg-forest text-white transition-colors">
+              Все
+            </button>
+            <button type="button" data-filter="guest" onclick="filterEvents('guest')" class="event-filter-btn px-4 py-2 text-sm font-medium rounded-md border border-hairline bg-surface text-ink hover:border-forest transition-colors">
+              Можно гостем
+            </button>
+            <button type="button" data-filter="resident" onclick="filterEvents('resident')" class="event-filter-btn px-4 py-2 text-sm font-medium rounded-md border border-hairline bg-surface text-ink hover:border-forest transition-colors">
+              Для резидентов
+            </button>
+          </div>
+        </div>
+
+        <!-- Schedule List (clean hairline editorial rows) -->
+        <div id="events-list" class="bg-surface border border-hairline rounded-md divide-y divide-hairline">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State (hidden by default) -->
+        <div id="events-empty" class="hidden bg-surface border border-hairline rounded-md p-10 text-center">
+          <p class="font-display text-2xl text-ink">На выбранный фильтр событий пока нет</p>
+          <p class="text-sm text-muted mt-2">Попробуйте посмотреть всё расписание или подпишитесь на уведомления в боте.</p>
+          <button type="button" onclick="filterEvents('all')" class="mt-5 px-5 py-2.5 bg-forest text-white text-sm font-medium rounded-md">
+            Сбросить фильтр
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. «ЛИЧНАЯ СЕМЕЙНАЯ СТРАНИЦА И ПРИВАТНОСТЬ» -->
+    <section class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left: Interactive Family Page Mockup (7 cols) -->
+        <div class="lg:col-span-7 bg-surface border border-hairline rounded-md overflow-hidden">
+          <!-- Mockup Top Bar -->
+          <div class="bg-linen/60 px-5 py-3.5 border-b border-hairline flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-forest"></span>
+              <span class="text-sm font-semibold text-ink">Семейная страница Соколовых</span>
+            </div>
+            <span class="text-xs text-forest bg-forest/10 px-2.5 py-1 rounded font-medium">Закрытый доступ</span>
+          </div>
+
+          <!-- Mockup Tabs -->
+          <div class="px-5 pt-4 border-b border-hairline flex gap-5 overflow-x-auto text-sm font-medium">
+            <button type="button" onclick="switchMockupTab('tree')" data-mockup-tab="tree" class="mockup-tab-btn pb-3 border-b-2 border-forest text-forest whitespace-nowrap">
+              Семейное дерево
+            </button>
+            <button type="button" onclick="switchMockupTab('voice')" data-mockup-tab="voice" class="mockup-tab-btn pb-3 border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap">
+              Голос ребёнка
+            </button>
+            <button type="button" onclick="switchMockupTab('traditions')" data-mockup-tab="traditions" class="mockup-tab-btn pb-3 border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap">
+              Фото и традиции
+            </button>
+          </div>
+
+          <!-- Mockup Content -->
+          <div class="p-6 min-h-[260px]">
+            <!-- Tab 1: Tree -->
+            <div id="mockup-tree" class="mockup-panel space-y-4">
+              <div class="text-xs text-muted">3 поколения в архиве</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 bg-paper border border-hairline rounded-md">
+                  <div class="text-xs text-amberWarm font-medium">Старшее поколение</div>
+                  <div class="font-medium text-ink mt-1">Николай и Галина Соколовы</div>
+                  <div class="text-xs text-muted mt-0.5">Владивосток, вместе с 1978 года</div>
+                </div>
+                <div class="p-3.5 bg-paper border border-hairline rounded-md">
+                  <div class="text-xs text-forest font-medium">Родители</div>
+                  <div class="font-medium text-ink mt-1">Алексей и Анна Соколовы</div>
+                  <div class="text-xs text-muted mt-0.5">Резиденты Дома с октября 2026</div>
+                </div>
+              </div>
+              <div class="p-3.5 bg-paper border border-hairline rounded-md">
+                <div class="text-xs text-forest font-medium">Дети</div>
+                <div class="font-medium text-ink mt-1">Маша (7 лет) и Тимур (4 года)</div>
+                <div class="text-xs text-muted mt-0.5">Посадили фамильный кедр на Русском острове</div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Voice -->
+            <div id="mockup-voice" class="mockup-panel hidden space-y-4">
+              <div class="p-4 bg-paper border border-hairline rounded-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-ink">Интервью с Машей, 7 лет</span>
+                  <span class="text-xs text-muted">14 ноября 2026</span>
+                </div>
+                <p class="text-sm text-muted italic mt-2">
+                  «Больше всего я люблю, когда папа жарит блины по воскресеньям, а мы с Тимуром придумываем истории про китов...»
+                </p>
+                <div class="mt-3 flex items-center gap-3 text-xs text-forest font-medium">
+                  <span>Аудиозапись · 04:18</span>
+                  <span class="text-muted font-normal">Доступно в личном кабинете</span>
+                </div>
+              </div>
+              <div class="p-4 bg-paper border border-hairline rounded-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-ink">Интервью с Тимуром, 4 года</span>
+                  <span class="text-xs text-muted">14 ноября 2026</span>
+                </div>
+                <p class="text-sm text-muted italic mt-2">
+                  «Когда я вырасту, я стану капитаном и отвезу маму смотреть на маяк!»
+                </p>
+              </div>
+            </div>
+
+            <!-- Tab 3: Traditions -->
+            <div id="mockup-traditions" class="mockup-panel hidden space-y-3">
+              <div class="p-3.5 bg-paper border border-hairline rounded-md">
+                <div class="font-medium text-ink">Воскресные письма благодарности</div>
+                <p class="text-xs sm:text-sm text-muted mt-1">Каждое воскресенье вечером записываем по одному тёплому моменту недели в общую тетрадь.</p>
+              </div>
+              <div class="p-3.5 bg-paper border border-hairline rounded-md">
+                <div class="font-medium text-ink">Фотоальбом «Масленица 2026»</div>
+                <p class="text-xs sm:text-sm text-muted mt-1">18 фотографий семьи и бабушки с праздника Дома.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Privacy Guarantees & CTA (5 cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold text-ink leading-tight">
+            Личная семейная страница, закрытая от посторонних
+          </h2>
+          <p class="text-base text-muted leading-relaxed">
+            Фотографии и голоса детей не теряются в тысячах скриншотов телефона и не выкладываются в открытый доступ. Всё хранится в вашем приватном пространстве.
+          </p>
+
+          <ul class="space-y-4 pt-1">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-forest/12 text-forest flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+              <span class="text-sm sm:text-base text-ink/90"><strong>Доступ только по приглашению.</strong> Вы сами решаете, кому из родственников открыть страницу.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-forest/12 text-forest flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+              <span class="text-sm sm:text-base text-ink/90"><strong>Закрыто от поисковых систем.</strong> Страницы не индексируются и не видны случайным людям.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-forest/12 text-forest flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+              <span class="text-sm sm:text-base text-ink/90"><strong>Одна семья — один профиль.</strong> Общий доступ с сайта и из ботов Telegram и MAX.</span>
+            </li>
+          </ul>
+
+          <div class="pt-2">
+            <button type="button" onclick="switchView('family')" class="px-6 py-3 bg-forest text-white text-sm sm:text-base font-medium rounded-md hover:bg-forestHover transition-colors">
+              Открыть демо кабинета
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. «ТАРИФЫ АБОНЕМЕНТОВ» (3 Tiers + Price Anchor) -->
+    <section id="pricing" class="bg-linen/70 border-y border-hairline py-16 lg:py-24">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-ink leading-tight">
+            Тарифы абонементов
+          </h2>
+          <p class="text-base text-muted mt-3">
+            Прозрачная подписка для всей семьи: регулярные встречи, напоминания в боте и растущий семейный архив.
+          </p>
+        </div>
+
+        <!-- Value Anchor Note -->
+        <div class="mb-10 p-4 sm:p-5 bg-surface border-l-4 border-amberWarm rounded-r-md text-sm sm:text-base text-ink/90">
+          Отдельная запись интервью с ребёнком и оформление родословной на рынке стоят от 30 000 ₽ — в клубе вы создаёте семейное наследие естественно и поэтапно в рамках абонемента.
+        </div>
+
+        <!-- 3 Pricing Columns -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- Tier 1: Старт -->
+          <div class="bg-surface border border-hairline rounded-md p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-3xl font-semibold text-ink">Старт</h3>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="font-display text-4xl font-semibold text-ink">5 000 ₽</span>
+                <span class="text-sm text-muted">/ месяц</span>
+              </div>
+              <p class="text-sm text-muted mt-2">Для бережного знакомства с ритмом сообщества.</p>
+
+              <ul class="mt-6 pt-6 border-t border-hairline space-y-3 text-sm text-ink/90">
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>2 посещения регулярных встреч в месяц</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Приватная семейная страница на сайте</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Еженедельные статьи и задания в Telegram / MAX</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Напоминания о событиях и учёт посещений</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openSubscriptionModal('Старт — 5 000 ₽/мес')" class="mt-8 w-full py-3 px-4 border border-forest text-forest font-medium text-sm rounded-md hover:bg-forest hover:text-white transition-colors">
+              Оформить абонемент
+            </button>
+          </div>
+
+          <!-- Tier 2: Семейный (Highlighted) -->
+          <div class="bg-surface border-2 border-forest rounded-md p-6 sm:p-8 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-3xl font-semibold text-ink">Семейный</h3>
+                <span class="text-xs font-semibold bg-forest text-white px-2.5 py-1 rounded">Оптимальный</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="font-display text-4xl font-semibold text-ink">7 500 ₽</span>
+                <span class="text-sm text-muted">/ месяц</span>
+              </div>
+              <p class="text-sm text-muted mt-2">Полноценный ритм встреч для всей семьи.</p>
+
+              <ul class="mt-6 pt-6 border-t border-hairline space-y-3 text-sm text-ink/90">
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>4 посещения регулярных встреч в месяц</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Приватная семейная страница и загрузка фото</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Еженедельные статьи и практики в боте</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Приоритетная запись на выезды и лагеря</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openSubscriptionModal('Семейный — 7 500 ₽/мес')" class="mt-8 w-full py-3 px-4 bg-forest text-white font-medium text-sm rounded-md hover:bg-forestHover transition-colors">
+              Оформить абонемент
+            </button>
+          </div>
+
+          <!-- Tier 3: Наследие -->
+          <div class="bg-surface border border-hairline rounded-md p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-3xl font-semibold text-ink">Наследие</h3>
+              </div>
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="font-display text-4xl font-semibold text-ink">10 000 ₽</span>
+                <span class="text-sm text-muted">/ месяц</span>
+              </div>
+              <p class="text-sm text-muted mt-2">Максимум живых встреч и создание семейных артефактов.</p>
+
+              <ul class="mt-6 pt-6 border-t border-hairline space-y-3 text-sm text-ink/90">
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Безлимит на регулярные встречи Дома</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Запись интервью «Голос ребёнка на всю жизнь»</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Помощь куратора в наполнении семейного архива</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-forest font-bold">✓</span><span>Специальная цена на семейную книгу и фильм</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openSubscriptionModal('Наследие — 10 000 ₽/мес')" class="mt-8 w-full py-3 px-4 border border-forest text-forest font-medium text-sm rounded-md hover:bg-forest hover:text-white transition-colors">
+              Оформить абонемент
+            </button>
+          </div>
+        </div>
+
+        <!-- Guest Fallback Row -->
+        <div class="mt-8 bg-surface border border-hairline rounded-md p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p class="text-sm sm:text-base text-ink">
+            Хотите сначала познакомиться? Приходите на разовое событие как гость — без подписки и обязательств.
+          </p>
+          <button type="button" onclick="navigateToSection('events')" class="shrink-0 px-5 py-2.5 border border-ink/25 text-ink text-sm font-medium rounded-md hover:border-forest hover:text-forest transition-colors">
+            Выбрать встречу
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. «ЖИВЫЕ ИСТОРИИ И ПРОШЕДШИЕ ВСТРЕЧИ» (Tabbed Gallery + Quotes) -->
+    <section id="about" class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-xl">
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-ink leading-tight">
+            Живые истории и прошедшие встречи
+          </h2>
+          <p class="text-base text-muted mt-3">
+            Никаких постановочных кадров — только реальные семьи Владивостока и моменты, которые хочется пересматривать.
+          </p>
+        </div>
+
+        <!-- Gallery Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchGalleryTab('mothers')" data-gallery-tab="mothers" class="gallery-tab-btn px-4 py-2 text-sm font-medium rounded-md border border-forest bg-forest text-white">
+            День матери
+          </button>
+          <button type="button" onclick="switchGalleryTab('maslenitsa')" data-gallery-tab="maslenitsa" class="gallery-tab-btn px-4 py-2 text-sm font-medium rounded-md border border-hairline bg-surface text-ink hover:border-forest">
+            Масленица
+          </button>
+          <button type="button" onclick="switchGalleryTab('sunrise')" data-gallery-tab="sunrise" class="gallery-tab-btn px-4 py-2 text-sm font-medium rounded-md border border-hairline bg-surface text-ink hover:border-forest">
+            Рассветные встречи
+          </button>
+        </div>
+      </div>
+
+      <!-- Photo Grid (3 columns) -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Family Quotes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-hairline">
+        <blockquote class="bg-linen/50 border border-hairline rounded-md p-6 sm:p-7">
+          <p class="font-display text-xl sm:text-2xl text-ink leading-snug">
+            «Мы всегда откладывали семейный альбом на потом. После записи „Голоса ребёнка“ я переслушивала дочку три раза со слезами на глазах — это бесценно.»
+          </p>
+          <footer class="mt-4 text-sm text-muted font-medium">
+            Семья Соколовых, резиденты Дома
+          </footer>
+        </blockquote>
+
+        <blockquote class="bg-linen/50 border border-hairline rounded-md p-6 sm:p-7">
+          <p class="font-display text-xl sm:text-2xl text-ink leading-snug">
+            «Пришли сначала гостями на Масленицу, а через неделю уже оформили абонемент. Здесь удивительно спокойные, тёплые люди — дети сразу подружились.»
+          </p>
+          <footer class="mt-4 text-sm text-muted font-medium">
+            Семья Морозовых, участники с весны 2026
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 8. «ЕДИНЫЙ ВХОД ЧЕРЕЗ TELEGRAM ИЛИ MAX» -->
+    <section class="bg-forest text-paper py-16 lg:py-20">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold text-white leading-tight">
+              Удобные боты в Telegram и MAX
+            </h2>
+            <p class="text-base text-paper/85 leading-relaxed max-w-xl">
+              Оба бота работают одинаково и синхронизированы с сайтом: напоминают о встречах, показывают остаток посещений и каждое воскресенье присылают короткую статью с простым заданием для семьи.
+            </p>
+          </div>
+          <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 lg:justify-end">
+            <button type="button" onclick="openBotModal('Telegram')" class="px-6 py-3.5 bg-white text-forest font-semibold text-sm sm:text-base rounded-md hover:bg-linen transition-colors text-center">
+              Открыть в Telegram
+            </button>
+            <button type="button" onclick="openBotModal('MAX')" class="px-6 py-3.5 bg-transparent border border-white/40 text-white font-semibold text-sm sm:text-base rounded-md hover:bg-white/10 transition-colors text-center">
+              Открыть в MAX
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. «ЧАСТЫЕ ВОПРОСЫ» (FAQ Accordion, 6 items, 1st open by default) -->
+    <section class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+            Частые вопросы
+          </h2>
+          <p class="text-sm sm:text-base text-muted mt-3">
+            Если не нашли ответ, напишите нам в Telegram или MAX — ответим лично.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-hairline border-y border-hairline" id="faq-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FAMILY CABINET DEMO VIEW (/family) ==================== -->
+  <section id="family-view" class="hidden min-h-screen bg-paper pb-20">
+    <!-- Demo Banner -->
+    <div class="bg-linen border-b border-hairline">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div class="flex items-center gap-2 text-ink">
+          <span class="w-2 h-2 rounded-full bg-amberWarm"></span>
+          <span>Демо-режим личного кабинета семьи (Этап 2)</span>
+        </div>
+        <button type="button" onclick="switchView('home')" class="text-forest font-medium hover:underline">
+          Вернуться на сайт
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <!-- Family Profile Header -->
+      <div class="bg-surface border border-hairline rounded-md p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-forest bg-forest/10 px-2.5 py-1 rounded">
+            Резидент · тариф «Семейный»
+          </div>
+          <h1 class="font-display text-3xl sm:text-4xl font-semibold text-ink mt-2">
+            Семья Соколовых
+          </h1>
+          <p class="text-sm sm:text-base text-muted mt-1">
+            Осталось <strong class="text-ink">3 из 4 посещений</strong> до 12 января 2027
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="openSubscriptionModal('Семейный — 7 500 ₽/мес')" class="px-5 py-2.5 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors">
+            Продлить или сменить тариф
+          </button>
+          <button type="button" onclick="switchView('home'); navigateToSection('events')" class="px-5 py-2.5 border border-hairline text-ink text-sm font-medium rounded-md hover:border-forest transition-colors">
+            Записаться на встречу
+          </button>
+        </div>
+      </div>
+
+      <!-- Cabinet Tabs -->
+      <div class="mt-8 border-b border-hairline flex gap-6 overflow-x-auto text-sm sm:text-base font-medium">
+        <button type="button" onclick="switchCabinetTab('tree')" data-cab-tab="tree" class="cab-tab-btn pb-3.5 border-b-2 border-forest text-forest whitespace-nowrap">
+          Семейное дерево
+        </button>
+        <button type="button" onclick="switchCabinetTab('voice')" data-cab-tab="voice" class="cab-tab-btn pb-3.5 border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap">
+          Интервью «Голос ребёнка»
+        </button>
+        <button type="button" onclick="switchCabinetTab('traditions')" data-cab-tab="traditions" class="cab-tab-btn pb-3.5 border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap">
+          Фото и традиции
+        </button>
+        <button type="button" onclick="switchCabinetTab('access')" data-cab-tab="access" class="cab-tab-btn pb-3.5 border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap">
+          Доступ и настройки
+        </button>
+      </div>
+
+      <!-- Tab 1: Семейное дерево -->
+      <div id="cab-tree" class="cab-panel pt-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Поколения семьи</h2>
+            <p class="text-sm text-muted">Добавляйте близких, даты и короткие истории — дерево растёт вместе с вами.</p>
+          </div>
+          <button type="button" onclick="toggleInlineForm('add-member-form')" class="px-4 py-2.5 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors self-start">
+            + Добавить члена семьи
+          </button>
+        </div>
+
+        <!-- Inline Add Member Form -->
+        <form id="add-member-form" onsubmit="handleAddMember(event)" class="hidden bg-surface border border-forest/40 rounded-md p-5 grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Поколение</label>
+            <select id="member-gen" class="w-full px-3 py-2 text-sm border border-hairline rounded-md bg-paper">
+              <option value="Старшее поколение">Старшее поколение</option>
+              <option value="Родители">Родители</option>
+              <option value="Дети">Дети</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Имя и фамилия *</label>
+            <input id="member-name" type="text" required placeholder="Например, Ольга Иванова" class="w-full px-3 py-2 text-sm border border-hairline rounded-md bg-paper" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Короткая заметка</label>
+            <input id="member-note" type="text" placeholder="Бабушка по маме, Владивосток" class="w-full px-3 py-2 text-sm border border-hairline rounded-md bg-paper" />
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-4 py-2 bg-forest text-white text-sm font-medium rounded-md">Сохранить</button>
+            <button type="button" onclick="toggleInlineForm('add-member-form')" class="px-3 py-2 text-sm text-muted hover:text-ink">Отмена</button>
+          </div>
+        </form>
+
+        <div id="family-tree-list" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Интервью «Голос ребёнка» -->
+      <div id="cab-voice" class="cab-panel hidden pt-8 space-y-5">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Интервью «Голос ребёнка»</h2>
+          <p class="text-sm text-muted">Нажмите воспроизведение, чтобы послушать демо-визуализацию записи.</p>
+        </div>
+
+        <div id="interviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tab 3: Фото и традиции -->
+      <div id="cab-traditions" class="cab-panel hidden pt-8 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-ink">Семейные традиции и заметки</h2>
+            <p class="text-sm text-muted">Ритуалы, которые объединяют вашу семью.</p>
+          </div>
+          <button type="button" onclick="toggleInlineForm('add-tradition-form')" class="px-4 py-2.5 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors self-start">
+            + Добавить традицию
+          </button>
+        </div>
+
+        <form id="add-tradition-form" onsubmit="handleAddTradition(event)" class="hidden bg-surface border border-forest/40 rounded-md p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Название традиции *</label>
+              <input id="tradition-title" type="text" required placeholder="Например, Пикник на маяке в мае" class="w-full px-3 py-2 text-sm border border-hairline rounded-md bg-paper" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-muted mb-1">Описание *</label>
+              <input id="tradition-desc" type="text" required placeholder="Коротко о том, как это проходит" class="w-full px-3 py-2 text-sm border border-hairline rounded-md bg-paper" />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-4 py-2 bg-forest text-white text-sm font-medium rounded-md">Добавить</button>
+            <button type="button" onclick="toggleInlineForm('add-tradition-form')" class="px-3 py-2 text-sm text-muted hover:text-ink">Отмена</button>
+          </div>
+        </form>
+
+        <div id="traditions-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div>
+          <h3 class="font-display text-2xl font-semibold text-ink mb-4">Альбом прошедших встреч</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="photo-slot aspect-square rounded-md" data-photo-slot="cab-0">
+              <div class="photo-placeholder w-full h-full flex items-center justify-center p-3 text-center text-xs text-muted">Масленица 2026</div>
+            </div>
+            <div class="photo-slot aspect-square rounded-md" data-photo-slot="cab-1">
+              <div class="photo-placeholder w-full h-full flex items-center justify-center p-3 text-center text-xs text-muted">День матери</div>
+            </div>
+            <div class="photo-slot aspect-square rounded-md" data-photo-slot="cab-2">
+              <div class="photo-placeholder w-full h-full flex items-center justify-center p-3 text-center text-xs text-muted">Посадка кедра</div>
+            </div>
+            <div class="photo-slot aspect-square rounded-md" data-photo-slot="cab-3">
+              <div class="photo-placeholder w-full h-full flex items-center justify-center p-3 text-center text-xs text-muted">Рассвет у моря</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Доступ и настройки -->
+      <div id="cab-access" class="cab-panel hidden pt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-surface border border-hairline rounded-md p-6 space-y-4">
+          <h2 class="font-display text-2xl font-semibold text-ink">Приватный доступ для близких</h2>
+          <p class="text-sm text-muted">Страницу видят только те родственники, которым вы отправили приглашение.</p>
+
+          <ul class="divide-y divide-hairline text-sm">
+            <li class="py-3 flex items-center justify-between">
+              <span>Анна Соколова (администратор семьи)</span>
+              <span class="text-xs text-forest font-medium">Полный доступ</span>
+            </li>
+            <li class="py-3 flex items-center justify-between">
+              <span>Алексей Соколов</span>
+              <span class="text-xs text-forest font-medium">Полный доступ</span>
+            </li>
+            <li class="py-3 flex items-center justify-between">
+              <span>Галина Соколова (бабушка)</span>
+              <span class="text-xs text-muted">Просмотр</span>
+            </li>
+          </ul>
+
+          <button type="button" onclick="copyInviteLink()" class="w-full py-2.5 px-4 border border-forest text-forest text-sm font-medium rounded-md hover:bg-forest hover:text-white transition-colors">
+            Скопировать приватную ссылку-приглашение
+          </button>
+        </div>
+
+        <div class="bg-surface border border-hairline rounded-md p-6 space-y-4">
+          <h2 class="font-display text-2xl font-semibold text-ink">Подключённые боты</h2>
+          <p class="text-sm text-muted">Уведомления о встречах и еженедельные статьи приходят в выбранный мессенджер.</p>
+
+          <div class="space-y-3">
+            <div class="p-4 bg-paper border border-hairline rounded-md flex items-center justify-between">
+              <div>
+                <div class="font-medium text-ink text-sm">Telegram-бот</div>
+                <div class="text-xs text-muted">@sokolova_vl</div>
+              </div>
+              <span class="text-xs font-medium text-forest bg-forest/10 px-2.5 py-1 rounded">Подключён</span>
+            </div>
+
+            <div class="p-4 bg-paper border border-hairline rounded-md flex items-center justify-between">
+              <div>
+                <div class="font-medium text-ink text-sm">MAX-бот</div>
+                <div class="text-xs text-muted">Единый профиль семьи</div>
+              </div>
+              <button type="button" onclick="openBotModal('MAX')" class="text-xs font-medium text-forest hover:underline">Подключить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER (4 Columns per TZ) ==================== -->
+  <footer class="bg-linen border-t border-hairline text-sm">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Col 1: Brand -->
+      <div class="space-y-3">
+        <div class="font-display text-2xl font-semibold text-ink">Дом Семейного Наследия</div>
+        <p class="text-muted leading-relaxed">
+          Сообщество семей во Владивостоке. Живые встречи, традиции и приватный семейный архив.
+        </p>
+      </div>
+
+      <!-- Col 2: Navigation -->
+      <div>
+        <div class="font-semibold text-ink mb-3">Разделы</div>
+        <ul class="space-y-2 text-muted">
+          <li><a href="#about" onclick="navigateToSection('about')" class="hover:text-forest">О Доме</a></li>
+          <li><a href="#formats" onclick="navigateToSection('formats')" class="hover:text-forest">Форматы</a></li>
+          <li><a href="#events" onclick="navigateToSection('events')" class="hover:text-forest">Расписание</a></li>
+          <li><a href="#pricing" onclick="navigateToSection('pricing')" class="hover:text-forest">Тарифы</a></li>
+          <li><button type="button" onclick="switchView('family')" class="hover:text-forest">Семейная страница</button></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Bots & Contacts -->
+      <div>
+        <div class="font-semibold text-ink mb-3">Боты и связь</div>
+        <ul class="space-y-2 text-muted">
+          <li><button type="button" onclick="openBotModal('Telegram')" class="hover:text-forest">Telegram-бот сообщества</button></li>
+          <li><button type="button" onclick="openBotModal('MAX')" class="hover:text-forest">MAX-бот сообщества</button></li>
+          <li class="pt-1">г. Владивосток</li>
+          <li>hello@dom-naslediya.ru</li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Legal -->
+      <div>
+        <div class="font-semibold text-ink mb-3">Документы</div>
+        <ul class="space-y-2 text-muted">
+          <li><button type="button" onclick="showToast('Публичная оферта будет размещена на этапе запуска на Tilda')" class="hover:text-forest text-left">Публичная оферта</button></li>
+          <li><button type="button" onclick="showToast('Политика обработки ПДн будет размещена на этапе запуска на Tilda')" class="hover:text-forest text-left">Политика обработки ПДн</button></li>
+          <li class="pt-2 text-xs text-muted/80">© 2026 Дом Семейного Наследия</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING LOCAL PHOTO LOADER (FOR CLIENT DEMO) ==================== -->
+  <div class="fixed bottom-4 right-4 z-30">
+    <input type="file" id="local-photo-input" multiple accept="image/*" class="hidden" onchange="handleLocalPhotos(event)" />
+    <button type="button" onclick="document.getElementById('local-photo-input').click()" class="px-4 py-2.5 bg-ink text-paper text-xs sm:text-sm font-medium rounded-full shadow-lg hover:bg-forest transition-colors flex items-center gap-2 border border-white/15">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      </svg>
+      <span>Загрузить фото из архива</span>
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-16 right-4 z-50 max-w-sm bg-ink text-paper text-sm px-4 py-3 rounded-md shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Event Registration Modal -->
+  <div id="event-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="backdropClose(event, 'event-modal')">
+    <div class="modal-panel bg-surface border border-hairline rounded-md w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button type="button" onclick="closeModal('event-modal')" class="absolute top-4 right-4 p-2 text-muted hover:text-ink" aria-label="Закрыть">✕</button>
+
+      <div id="event-form-container">
+        <div class="text-xs font-medium text-forest" id="event-modal-meta"></div>
+        <h3 class="font-display text-3xl font-semibold text-ink mt-1" id="event-modal-title">Запись на событие</h3>
+
+        <form id="event-reg-form" onsubmit="submitEventForm(event)" novalidate class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-ink mb-1">Имя и фамилия *</label>
+            <input type="text" id="ev-name" placeholder="Анна Соколова" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper focus:outline-none focus:border-forest" />
+            <p class="text-xs text-red-700 mt-1 hidden" id="ev-name-err">Введите имя и фамилию (минимум 2 символа)</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink mb-1">Телефон *</label>
+            <input type="tel" id="ev-phone" oninput="formatPhone(this)" placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper focus:outline-none focus:border-forest" />
+            <p class="text-xs text-red-700 mt-1 hidden" id="ev-phone-err">Введите номер телефона полностью</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1">Мессенджер для связи *</label>
+              <div class="flex gap-3 pt-1">
+                <label class="flex items-center gap-2 text-sm cursor-pointer">
+                  <input type="radio" name="ev-messenger" value="Telegram" checked class="accent-forest" /> Telegram
+                </label>
+                <label class="flex items-center gap-2 text-sm cursor-pointer">
+                  <input type="radio" name="ev-messenger" value="MAX" class="accent-forest" /> MAX
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1">Состав семьи *</label>
+              <input type="text" id="ev-family" value="2 взрослых, 1 ребёнок" class="w-full px-3.5 py-2 text-sm border border-hairline rounded-md bg-paper focus:outline-none focus:border-forest" />
+              <p class="text-xs text-red-700 mt-1 hidden" id="ev-family-err">Укажите состав семьи</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink mb-1">Комментарий (необязательно)</label>
+            <input type="text" id="ev-comment" placeholder="Возраст детей или пожелания" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper focus:outline-none focus:border-forest" />
+          </div>
+
+          <div>
+            <label class="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+              <input type="checkbox" id="ev-consent" class="mt-0.5 accent-forest" />
+              <span>Согласен на обработку персональных данных согласно Политике конфиденциальности *</span>
+            </label>
+            <p class="text-xs text-red-700 mt-1 hidden" id="ev-consent-err">Необходимо согласие на обработку данных</p>
+          </div>
+
+          <button type="submit" id="ev-submit-btn" class="w-full py-3 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors">
+            Записаться на встречу
+          </button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="event-success-container" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-forest/12 text-forest flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+        <h3 class="font-display text-3xl font-semibold text-ink">Заявка принята</h3>
+        <p class="text-sm text-muted" id="event-success-text"></p>
+        <div class="pt-2 flex flex-col gap-2.5">
+          <button type="button" id="event-bot-btn" onclick="closeModal('event-modal'); showToast('Переход в бот с сохранённой записью (демо)')" class="w-full py-3 bg-forest text-white text-sm font-medium rounded-md">
+            Перейти в бот для подтверждения
+          </button>
+          <button type="button" onclick="closeModal('event-modal')" class="w-full py-2.5 text-sm text-muted hover:text-ink">
+            Вернуться к расписанию
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Subscription Modal -->
+  <div id="sub-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="backdropClose(event, 'sub-modal')">
+    <div class="modal-panel bg-surface border border-hairline rounded-md w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button type="button" onclick="closeModal('sub-modal')" class="absolute top-4 right-4 p-2 text-muted hover:text-ink" aria-label="Закрыть">✕</button>
+
+      <div id="sub-form-container">
+        <h3 class="font-display text-3xl font-semibold text-ink">Оформление абонемента</h3>
+        <p class="text-sm text-muted mt-1">Оплата через ЮKassa с автоматическим чеком по 54-ФЗ.</p>
+
+        <form id="sub-form" onsubmit="submitSubForm(event)" novalidate class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-ink mb-1">Тариф *</label>
+            <select id="sub-tier" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper">
+              <option value="Старт — 5 000 ₽/мес">Старт — 5 000 ₽/мес</option>
+              <option value="Семейный — 7 500 ₽/мес">Семейный — 7 500 ₽/мес</option>
+              <option value="Наследие — 10 000 ₽/мес">Наследие — 10 000 ₽/мес</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1">Фамилия семьи *</label>
+              <input type="text" id="sub-surname" placeholder="Соколовы" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper" />
+              <p class="text-xs text-red-700 mt-1 hidden" id="sub-surname-err">Укажите фамилию</p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1">Контактное имя *</label>
+              <input type="text" id="sub-name" placeholder="Анна" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper" />
+              <p class="text-xs text-red-700 mt-1 hidden" id="sub-name-err">Укажите имя</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1">Телефон *</label>
+              <input type="tel" id="sub-phone" oninput="formatPhone(this)" placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper" />
+              <p class="text-xs text-red-700 mt-1 hidden" id="sub-phone-err">Введите номер полностью</p>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink mb-1">Email для чека *</label>
+              <input type="email" id="sub-email" placeholder="anna@example.ru" class="w-full px-3.5 py-2.5 text-sm border border-hairline rounded-md bg-paper" />
+              <p class="text-xs text-red-700 mt-1 hidden" id="sub-email-err">Введите корректный email</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink mb-1">Мессенджер для активации профиля *</label>
+            <div class="flex gap-4 pt-1">
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input type="radio" name="sub-messenger" value="Telegram" checked class="accent-forest" /> Telegram
+              </label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input type="radio" name="sub-messenger" value="MAX" class="accent-forest" /> MAX
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-start gap-2.5 text-xs text-muted cursor-pointer">
+              <input type="checkbox" id="sub-consent" class="mt-0.5 accent-forest" />
+              <span>Принимаю условия Публичной оферты и Политики обработки ПДн *</span>
+            </label>
+            <p class="text-xs text-red-700 hidden" id="sub-consent-err">Необходимо принять условия</p>
+          </div>
+
+          <button type="submit" id="sub-submit-btn" class="w-full py-3 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors">
+            Перейти к оплате (ЮKassa демо)
+          </button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="sub-success-container" class="hidden text-center py-4 space-y-4">
+        <div class="w-12 h-12 rounded-full bg-forest/12 text-forest flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+        <h3 class="font-display text-3xl font-semibold text-ink">Абонемент оформлен</h3>
+        <p class="text-sm text-muted" id="sub-success-text"></p>
+        <div class="pt-2 flex flex-col gap-2.5">
+          <button type="button" onclick="closeModal('sub-modal'); switchView('family')" class="w-full py-3 bg-forest text-white text-sm font-medium rounded-md">
+            Открыть семейный кабинет
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Login Modal -->
+  <div id="login-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="backdropClose(event, 'login-modal')">
+    <div class="modal-panel bg-surface border border-hairline rounded-md w-full max-w-md p-6 sm:p-8 relative text-center space-y-5">
+      <button type="button" onclick="closeModal('login-modal')" class="absolute top-4 right-4 p-2 text-muted hover:text-ink" aria-label="Закрыть">✕</button>
+      <div>
+        <h3 class="font-display text-3xl font-semibold text-ink">Вход в профиль семьи</h3>
+        <p class="text-sm text-muted mt-2">
+          Пароли не нужны — авторизация проходит через выбранный бот. Одна семья использует один общий профиль.
+        </p>
+      </div>
+      <div class="space-y-3 pt-1">
+        <button type="button" onclick="closeModal('login-modal'); switchView('family'); showToast('Вы вошли в демо-кабинет через Telegram')" class="w-full py-3 px-4 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors">
+          Войти через Telegram
+        </button>
+        <button type="button" onclick="closeModal('login-modal'); switchView('family'); showToast('Вы вошли в демо-кабинет через MAX')" class="w-full py-3 px-4 border border-forest text-forest text-sm font-medium rounded-md hover:bg-forest hover:text-white transition-colors">
+          Войти через MAX
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Format Detail Modal -->
+  <div id="format-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="backdropClose(event, 'format-modal')">
+    <div class="modal-panel bg-surface border border-hairline rounded-md w-full max-w-lg p-6 sm:p-8 relative space-y-4">
+      <button type="button" onclick="closeModal('format-modal')" class="absolute top-4 right-4 p-2 text-muted hover:text-ink" aria-label="Закрыть">✕</button>
+      <div class="text-xs font-medium text-amberWarm" id="fmt-modal-tag"></div>
+      <h3 class="font-display text-3xl font-semibold text-ink" id="fmt-modal-title"></h3>
+      <p class="text-sm sm:text-base text-muted leading-relaxed" id="fmt-modal-desc"></p>
+      <div class="p-4 bg-paper border border-hairline rounded-md text-sm text-ink/90" id="fmt-modal-result"></div>
+      <div class="pt-2">
+        <button type="button" onclick="closeModal('format-modal'); navigateToSection('events')" class="w-full py-3 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors">
+          Записаться на формат
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Bot Handoff Modal -->
+  <div id="bot-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="backdropClose(event, 'bot-modal')">
+    <div class="modal-panel bg-surface border border-hairline rounded-md w-full max-w-md p-6 sm:p-8 relative text-center space-y-4">
+      <button type="button" onclick="closeModal('bot-modal')" class="absolute top-4 right-4 p-2 text-muted hover:text-ink" aria-label="Закрыть">✕</button>
+      <h3 class="font-display text-3xl font-semibold text-ink" id="bot-modal-title">Переход в бот</h3>
+      <p class="text-sm text-muted leading-relaxed" id="bot-modal-desc"></p>
+      <button type="button" onclick="closeModal('bot-modal'); showToast('Deep-link будет подключён на этапе запуска ботов')" class="w-full py-3 bg-forest text-white text-sm font-medium rounded-md">
+        Продолжить
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-50 bg-ink/85 flex items-center justify-center p-4" onclick="backdropClose(event, 'lightbox-modal')">
+    <div class="modal-panel max-w-3xl w-full bg-surface rounded-md overflow-hidden relative">
+      <button type="button" onclick="closeModal('lightbox-modal')" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ink/70 text-white flex items-center justify-center">✕</button>
+      <div id="lightbox-body" class="aspect-[16/10] bg-linen flex items-center justify-center"></div>
+      <div class="p-4 text-sm text-ink flex items-center justify-between">
+        <span id="lightbox-caption"></span>
+        <span class="text-xs text-muted">Архив Дома Семейного Наследия</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- DATA ----------
+    const FORMATS = [
+      {
+        tag: 'Офлайн во Владивостоке',
+        title: 'Фамильные деревья',
+        desc: 'Мы вместе выбираем саженец, сажаем дерево с участием детей и старшего поколения, устанавливаем именную табличку и отмечаем точку на карте вашей семейной страницы.',
+        result: 'Результат: живое семейное место во Владивостоке, к которому хочется возвращаться каждый год.'
+      },
+      {
+        tag: 'Семейный артефакт',
+        title: '«Голос ребёнка на всю жизнь»',
+        desc: 'Бережное 20-минутное интервью с ребёнком в тёплой обстановке. Ведущий задаёт простые и глубокие вопросы о семье, мечтах и друзьях, а мы передаём вам смонтированную аудио/видеозапись.',
+        result: 'Результат: запись сохраняется на вашей закрытой семейной странице и в облачном архиве.'
+      },
+      {
+        tag: 'Живые встречи',
+        title: 'Семейные круги, рассветы и лагеря',
+        desc: 'Регулярные встречи на природе, рассветы у моря, сезонные праздники (Масленица, День матери) и семейные выездные лагеря без гаджетов.',
+        result: 'Результат: здоровое окружение «своих» семей и готовые сценарии тёплых выходных.'
+      },
+      {
+        tag: 'Издание и память',
+        title: 'Семейные книги и фильмы',
+        desc: 'Помогаем систематизировать старые фото, интервью с бабушками и дедушками и кадры со встреч Дома в печатную семейную книгу или короткий документальный фильм.',
+        result: 'Результат: реликвия, которую передают детям и внукам.'
+      },
+      {
+        tag: 'В Telegram и MAX',
+        title: 'Еженедельные практики в боте',
+        desc: 'Раз в неделю резиденты получают короткую статью о семейных традициях и воспитании + одно простое практическое задание на вечер.',
+        result: 'Результат: мягкая привычка уделять время семье каждую неделю без чувства вины.'
+      }
+    ];
+
+    const EVENTS = [
+      {
+        id: 1,
+        date: '20 декабря',
+        time: '11:00',
+        type: 'guest',
+        badge: 'Для гостей и резидентов',
+        title: 'Запись интервью «Голос ребёнка» и семейное чаепитие',
+        location: 'Пространство Дома, центр Владивостока',
+        price: '2 500 ₽ · по абонементу бесплатно',
+        spots: 'Осталось 4 семейных места'
+      },
+      {
+        id: 2,
+        date: '27 декабря',
+        time: '15:00',
+        type: 'guest',
+        badge: 'Для гостей и резидентов',
+        title: 'Зимний семейный круг: создаём традиции на 2027 год',
+        location: 'Уютный зал на Набережной',
+        price: '1 800 ₽ · по абонементу бесплатно',
+        spots: 'Осталось 6 мест'
+      },
+      {
+        id: 3,
+        date: '4 января',
+        time: '08:30',
+        type: 'resident',
+        badge: 'Только резиденты',
+        title: 'Рассветная встреча у моря и горячий чай из термосов',
+        location: 'Остров Русский, бухта Ахлёстышева',
+        price: 'По абонементу',
+        spots: 'Осталось 5 семей'
+      },
+      {
+        id: 4,
+        date: '11 января',
+        time: '12:00',
+        type: 'resident',
+        badge: 'Только резиденты',
+        title: 'Мастерская семейного дерева: как расспросить старшее поколение',
+        location: 'Пространство Дома, Владивосток',
+        price: 'По абонементу',
+        spots: 'Осталось 3 семьи'
+      }
+    ];
+
+    const GALLERY_DATA = {
+      mothers: [
+        { slot: 'gal-m-0', caption: 'День матери — тёплый круг и письма мамам' },
+        { slot: 'gal-m-1', caption: 'Совместный мастер-класс детей и родителей' },
+        { slot: 'gal-m-2', caption: 'Семейные портреты в живой атмосфере' }
+      ],
+      maslenitsa: [
+        { slot: 'gal-ms-0', caption: 'Масленица во Владивостоке — блины и хороводы' },
+        { slot: 'gal-ms-1', caption: 'Игры на свежем воздухе для детей и пап' },
+        { slot: 'gal-ms-2', caption: 'Общее чаепитие у самовара' }
+      ],
+      sunrise: [
+        { slot: 'gal-s-0', caption: 'Рассветная встреча на Русском острове' },
+        { slot: 'gal-s-1', caption: 'Утренние разговоры у моря без телефонов' },
+        { slot: 'gal-s-2', caption: 'Посадка фамильного дерева на берегу' }
+      ]
+    };
+
+    const FAQ_DATA = [
+      {
+        q: 'Можно ли прийти один раз без абонемента?',
+        a: 'Да. На большинство открытых встреч можно записаться как гость и оплатить разовое участие. Это лучший способ познакомиться с атмосферой Дома и семьями.'
+      },
+      {
+        q: 'С какого возраста детей можно участвовать?',
+        a: 'К нам приходят семьи с детьми от 2–3 лет и до подросткового возраста. Для малышей всегда есть спокойная зона, а для старших — интересные командные и творческие форматы.'
+      },
+      {
+        q: 'Как устроена приватность фото и интервью?',
+        a: 'Ваша семейная страница закрыта от поисковых систем и случайных посетителей. Доступ есть только у вас и тех родственников, которым вы отправите персональное приглашение.'
+      },
+      {
+        q: 'Что происходит с неиспользованными посещениями и как отменить подписку?',
+        a: 'В личном кабинете и боте всегда виден остаток посещений и дата продления. Подписку можно поставить на паузу или отменить в любой момент без скрытых списаний.'
+      },
+      {
+        q: 'Чем отличаются боты в Telegram и MAX?',
+        a: 'Ничем — функционал полностью одинаковый. Вы выбираете тот мессенджер, которым пользуетесь каждый день, а данные профиля автоматически синхронизируются.'
+      },
+      {
+        q: 'Нужен ли опыт для создания семейного дерева?',
+        a: 'Совсем не нужен. Вы начинаете с простых карточек ближайших родственников, а на встречах Дома мы подсказываем, какие вопросы задать бабушкам и дедушкам.'
+      }
+    ];
+
+    // State for interactive Family Cabinet demo
+    let familyMembers = [
+      { gen: 'Старшее поколение', name: 'Николай и Галина Соколовы', note: 'Вместе с 1978 года, Владивосток' },
+      { gen: 'Родители', name: 'Алексей и Анна Соколовы', note: 'Резиденты Дома с октября 2026' },
+      { gen: 'Дети', name: 'Маша (7 лет) и Тимур (4 года)', note: 'Посадили фамильный кедр' }
+    ];
+
+    let familyTraditions = [
+      { title: 'Воскресные письма благодарности', desc: 'Каждое воскресенье вечером записываем по одному тёплому моменту недели в общую тетрадь.' },
+      { title: 'Рассвет на маяке в первый день лета', desc: 'Встречаем лето всей семьёй с горячим чаем и свежей выпечкой.' }
+    ];
+
+    const INTERVIEWS = [
+      {
+        id: 'int-1',
+        title: 'Маша, 7 лет — «О мечтах и море»',
+        date: '14 ноября 2026',
+        duration: '04:18',
+        quote: '«Больше всего я люблю, когда папа жарит блины по воскресеньям, а мы с Тимуром придумываем истории про китов...»'
+      },
+      {
+        id: 'int-2',
+        title: 'Тимур, 4 года — «Когда я стану капитаном»',
+        date: '14 ноября 2026',
+        duration: '02:45',
+        quote: '«Когда я вырасту, я стану капитаном и отвезу маму смотреть на большой белый маяк!»'
+      }
+    ];
+
+    let uploadedPhotoUrls = [];
+    let activeGalleryTab = 'mothers';
+    let playingInterviewId = null;
+
+    // ---------- NAVIGATION & VIEWS ----------
+    function switchView(view) {
+      const home = document.getElementById('home-view');
+      const family = document.getElementById('family-view');
+      if (view === 'family') {
+        home.classList.add('hidden');
+        family.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        family.classList.add('hidden');
+        home.classList.remove('hidden');
+      }
+    }
+
+    function navigateToSection(id) {
+      switchView('home');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 30);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const burger = document.getElementById('burger-icon');
+      const close = document.getElementById('close-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      burger.classList.toggle('hidden', isHidden);
+      close.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function mobileNavTo(id) {
+      toggleMobileMenu();
+      navigateToSection(id);
+    }
+
+    // ---------- SCHEDULE RENDER & FILTER ----------
+    function renderEvents(filter = 'all') {
+      const list = document.getElementById('events-list');
+      const empty = document.getElementById('events-empty');
+      const filtered = filter === 'all' ? EVENTS : EVENTS.filter(e => e.type === filter);
+
+      if (filtered.length === 0) {
+        list.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      list.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      list.innerHTML = filtered.map(ev => `
+        <div class="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-paper/60 transition-colors">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-6">
+            <div class="sm:w-28 shrink-0">
+              <div class="font-display text-2xl font-semibold text-ink leading-none">${ev.date}</div>
+              <div class="text-xs text-muted mt-1">${ev.time}</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="inline-block text-xs font-medium px-2.5 py-0.5 rounded ${ev.type === 'guest' ? 'bg-forest/10 text-forest' : 'bg-amberWarm/15 text-amberWarm'}">
+                ${ev.badge}
+              </div>
+              <h3 class="font-display text-2xl font-semibold text-ink leading-snug">${ev.title}</h3>
+              <div class="text-sm text-muted">${ev.location}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-center lg:items-end xl:items-center gap-3 sm:gap-5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-hairline">
+            <div class="sm:text-right">
+              <div class="text-sm font-semibold text-ink">${ev.price}</div>
+              <div class="text-xs text-muted">${ev.spots}</div>
+            </div>
+            <button type="button" onclick="openEventModal(${ev.id})" class="px-5 py-2.5 bg-forest text-white text-sm font-medium rounded-md hover:bg-forestHover transition-colors whitespace-nowrap">
+              Записаться
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterEvents(filter) {
+      document.querySelectorAll('.event-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'event-filter-btn px-4 py-2 text-sm font-medium rounded-md border border-forest bg-forest text-white transition-colors'
+          : 'event-filter-btn px-4 py-2 text-sm font-medium rounded-md border border-hairline bg-surface text-ink hover:border-forest transition-colors';
+      });
+      renderEvents(filter);
+    }
+
+    // ---------- MOCKUP TABS ----------
+    function switchMockupTab(tab) {
+      document.querySelectorAll('.mockup-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('mockup-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.mockup-tab-btn').forEach(btn => {
+        const active = btn.dataset.mockupTab === tab;
+        btn.className = active
+          ? 'mockup-tab-btn pb-3 border-b-2 border-forest text-forest whitespace-nowrap'
+          : 'mockup-tab-btn pb-3 border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap';
+      });
+    }
+
+    // ---------- GALLERY TABS & LIGHTBOX ----------
+    function renderGallery(tab) {
+      activeGalleryTab = tab;
+      const grid = document.getElementById('gallery-grid');
+      const items = GALLERY_DATA[tab] || [];
+
+      grid.innerHTML = items.map((item, idx) => {
+        const photoUrl = uploadedPhotoUrls.length > 0
+          ? uploadedPhotoUrls[(idx + (tab === 'maslenitsa' ? 3 : tab === 'sunrise' ? 6 : 0)) % uploadedPhotoUrls.length]
+          : null;
+
+        return `
+          <figure onclick="openLightbox('${item.caption}', '${photoUrl || ''}')" class="group cursor-pointer bg-surface border border-hairline rounded-md overflow-hidden">
+            <div class="photo-slot aspect-[4/3]" data-photo-slot="${item.slot}">
+              ${photoUrl
+                ? `<img src="${photoUrl}" alt="${item.caption}" />`
+                : `<div class="photo-placeholder w-full h-full flex flex-col items-center justify-center p-5 text-center">
+                     <span class="font-display text-lg text-ink/70">${item.caption}</span>
+                     <span class="text-xs text-muted mt-1">Нажмите для просмотра</span>
+                   </div>`
+              }
+            </div>
+            <figcaption class="p-3.5 text-xs sm:text-sm text-muted">${item.caption}</figcaption>
+          </figure>
+        `;
+      }).join('');
+    }
+
+    function switchGalleryTab(tab) {
+      document.querySelectorAll('.gallery-tab-btn').forEach(btn => {
+        const active = btn.dataset.galleryTab === tab;
+        btn.className = active
+          ? 'gallery-tab-btn px-4 py-2 text-sm font-medium rounded-md border border-forest bg-forest text-white'
+          : 'gallery-tab-btn px-4 py-2 text-sm font-medium rounded-md border border-hairline bg-surface text-ink hover:border-forest';
+      });
+      renderGallery(tab);
+    }
+
+    function openLightbox(caption, url) {
+      const body = document.getElementById('lightbox-body');
+      document.getElementById('lightbox-caption').textContent = caption;
+      if (url) {
+        body.innerHTML = `<img src="${url}" alt="${caption}" class="w-full h-full object-contain bg-ink" />`;
+      } else {
+        body.innerHTML = `<div class="p-10 text-center text-muted"><div class="font-display text-2xl text-ink mb-2">${caption}</div><div class="text-sm">Загрузите ваши локальные фото через кнопку в правом нижнем углу, чтобы увидеть реальные кадры</div></div>`;
+      }
+      openModal('lightbox-modal');
+    }
+
+    // ---------- FAQ ACCORDION ----------
+    function renderFaq() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = FAQ_DATA.map((item, idx) => `
+        <div class="faq-item py-5" data-open="${idx === 0 ? 'true' : 'false'}">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left">
+            <span class="font-display text-xl sm:text-2xl font-semibold text-ink">${item.q}</span>
+            <span class="faq-icon text-2xl text-forest font-light shrink-0 leading-none">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-3 text-sm sm:text-base text-muted leading-relaxed pr-6">${item.a}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', isOpen ? 'false' : 'true');
+    }
+
+    // ---------- FAMILY CABINET DEMO ----------
+    function switchCabinetTab(tab) {
+      document.querySelectorAll('.cab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('cab-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.cab-tab-btn').forEach(btn => {
+        const active = btn.dataset.cabTab === tab;
+        btn.className = active
+          ? 'cab-tab-btn pb-3.5 border-b-2 border-forest text-forest whitespace-nowrap'
+          : 'cab-tab-btn pb-3.5 border-b-2 border-transparent text-muted hover:text-ink whitespace-nowrap';
+      });
+    }
+
+    function toggleInlineForm(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function renderFamilyTree() {
+      const container = document.getElementById('family-tree-list');
+      container.innerHTML = familyMembers.map(m => `
+        <div class="bg-surface border border-hairline rounded-md p-5 space-y-1.5">
+          <div class="text-xs font-medium text-amberWarm">${m.gen}</div>
+          <div class="font-display text-2xl font-semibold text-ink">${m.name}</div>
+          <div class="text-sm text-muted">${m.note || 'Участник семейного дерева'}</div>
+        </div>
+      `).join('');
+    }
+
+    function handleAddMember(e) {
+      e.preventDefault();
+      const gen = document.getElementById('member-gen').value;
+      const name = document.getElementById('member-name').value.trim();
+      const note = document.getElementById('member-note').value.trim();
+      if (!name) return;
+
+      familyMembers.push({ gen, name, note });
+      renderFamilyTree();
+      e.target.reset();
+      toggleInlineForm('add-member-form');
+      showToast('Карточка добавлена в семейное дерево');
+    }
+
+    function renderInterviews() {
+      const container = document.getElementById('interviews-list');
+      container.innerHTML = INTERVIEWS.map(item => {
+        const isPlaying = playingInterviewId === item.id;
+        return `
+          <div class="bg-surface border border-hairline rounded-md p-6 space-y-4 ${isPlaying ? 'playing border-forest' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-display text-2xl font-semibold text-ink">${item.title}</h3>
+                <div class="text-xs text-muted mt-0.5">${item.date}</div>
+              </div>
+              <span class="text-xs font-medium text-muted">${item.duration}</span>
+            </div>
+            <p class="text-sm text-muted italic leading-relaxed">${item.quote}</p>
+            <div class="flex items-center gap-4 pt-2">
+              <button type="button" onclick="toggleInterviewPlay('${item.id}')" class="px-4 py-2 bg-forest text-white text-xs font-medium rounded-md hover:bg-forestHover transition-colors">
+                ${isPlaying ? 'Пауза' : 'Слушать'}
+              </button>
+              <div class="flex items-end gap-1 h-6 flex-1">
+                ${Array.from({ length: 18 }).map((_, i) => `
+                  <span class="wave-bar w-1 rounded-full ${isPlaying ? 'bg-forest' : 'bg-hairline'}" style="height: ${35 + ((i * 23) % 65)}%; animation-delay: ${(i % 5) * 0.14}s"></span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleInterviewPlay(id) {
+      playingInterviewId = playingInterviewId === id ? null : id;
+      renderInterviews();
+    }
+
+    function renderTraditions() {
+      const container = document.getElementById('traditions-list');
+      container.innerHTML = familyTraditions.map(t => `
+        <div class="bg-surface border border-hairline rounded-md p-5 space-y-1.5">
+          <h3 class="font-display text-2xl font-semibold text-ink">${t.title}</h3>
+          <p class="text-sm text-muted leading-relaxed">${t.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function handleAddTradition(e) {
+      e.preventDefault();
+      const title = document.getElementById('tradition-title').value.trim();
+      const desc = document.getElementById('tradition-desc').value.trim();
+      if (!title || !desc) return;
+
+      familyTraditions.unshift({ title, desc });
+      renderTraditions();
+      e.target.reset();
+      toggleInlineForm('add-tradition-form');
+      showToast('Традиция сохранена на семейной странице');
+    }
+
+    function copyInviteLink() {
+      const link = 'https://dom-naslediya.ru/family/sokolovy-invite-7f9a';
+      const temp = document.createElement('textarea');
+      temp.value = link;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Приватная ссылка-приглашение скопирована');
+      } catch (err) {
+        showToast('Ссылка: ' + link);
+      }
+      document.body.removeChild(temp);
+    }
+
+    // ---------- MODALS & FORMS ----------
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openFormatModal(idx) {
+      const f = FORMATS[idx];
+      document.getElementById('fmt-modal-tag').textContent = f.tag;
+      document.getElementById('fmt-modal-title').textContent = f.title;
+      document.getElementById('fmt-modal-desc').textContent = f.desc;
+      document.getElementById('fmt-modal-result').textContent = f.result;
+      openModal('format-modal');
+    }
+
+    function openBotModal(botName) {
+      document.getElementById('bot-modal-title').textContent = `Переход в ${botName}-бот`;
+      document.getElementById('bot-modal-desc').textContent = `В рабочей версии эта кнопка откроет ${botName}-бот «Дома Семейного Наследия» с передачей контекста (deep-link) для быстрой регистрации и напоминаний.`;
+      openModal('bot-modal');
+    }
+
+    function openEventModal(eventId) {
+      const ev = EVENTS.find(e => e.id === eventId);
+      document.getElementById('event-modal-meta').textContent = `${ev.date}, ${ev.time} · ${ev.location}`;
+      document.getElementById('event-modal-title').textContent = ev.title;
+      document.getElementById('event-form-container').classList.remove('hidden');
+      document.getElementById('event-success-container').classList.add('hidden');
+      document.getElementById('event-reg-form').reset();
+      clearFormErrors(['ev-name-err', 'ev-phone-err', 'ev-family-err', 'ev-consent-err']);
+      openModal('event-modal');
+    }
+
+    function openSubscriptionModal(tierValue) {
+      document.getElementById('sub-tier').value = tierValue;
+      document.getElementById('sub-form-container').classList.remove('hidden');
+      document.getElementById('sub-success-container').classList.add('hidden');
+      clearFormErrors(['sub-surname-err', 'sub-name-err', 'sub-phone-err', 'sub-email-err', 'sub-consent-err']);
+      openModal('sub-modal');
+    }
+
+    function clearFormErrors(ids) {
+      ids.forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+
+    function formatPhone(input) {
+      let digits = input.value.replace(/\D/g, '');
+      if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+      if (digits.length > 0 && !digits.startsWith('7')) digits = '7' + digits;
+      digits = digits.slice(0, 11);
+
+      let formatted = '';
+      if (digits.length > 0) formatted = '+7';
+      if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+      if (digits.length >= 4) formatted += ') ' + digits.slice(4, 7);
+      if (digits.length >= 7) formatted += '-' + digits.slice(7, 9);
+      if (digits.length >= 9) formatted += '-' + digits.slice(9, 11);
+      input.value = formatted;
+    }
+
+    function submitEventForm(e) {
+      e.preventDefault();
+      clearFormErrors(['ev-name-err', 'ev-phone-err', 'ev-family-err', 'ev-consent-err']);
+
+      const name = document.getElementById('ev-name').value.trim();
+      const phone = document.getElementById('ev-phone').value.replace(/\D/g, '');
+      const family = document.getElementById('ev-family').value.trim();
+      const consent = document.getElementById('ev-consent').checked;
+      const messenger = document.querySelector('input[name="ev-messenger"]:checked').value;
+
+      let valid = true;
+      if (name.length < 2) { document.getElementById('ev-name-err').classList.remove('hidden'); valid = false; }
+      if (phone.length < 11) { document.getElementById('ev-phone-err').classList.remove('hidden'); valid = false; }
+      if (family.length < 2) { document.getElementById('ev-family-err').classList.remove('hidden'); valid = false; }
+      if (!consent) { document.getElementById('ev-consent-err').classList.remove('hidden'); valid = false; }
+
+      if (!valid) return;
+
+      const btn = document.getElementById('ev-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Отправляем...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Записаться на встречу';
+        document.getElementById('event-form-container').classList.add('hidden');
+        document.getElementById('event-success-container').classList.remove('hidden');
+        document.getElementById('event-success-text').textContent =
+          `${name}, мы записали вашу семью (${family}). Подтверждение и напоминание придут в ${messenger}.`;
+        document.getElementById('event-bot-btn').textContent = `Открыть ${messenger}-бот`;
+      }, 650);
+    }
+
+    function submitSubForm(e) {
+      e.preventDefault();
+      clearFormErrors(['sub-surname-err', 'sub-name-err', 'sub-phone-err', 'sub-email-err', 'sub-consent-err']);
+
+      const tier = document.getElementById('sub-tier').value;
+      const surname = document.getElementById('sub-surname').value.trim();
+      const name = document.getElementById('sub-name').value.trim();
+      const phone = document.getElementById('sub-phone').value.replace(/\D/g, '');
+      const email = document.getElementById('sub-email').value.trim();
+      const consent = document.getElementById('sub-consent').checked;
+      const messenger = document.querySelector('input[name="sub-messenger"]:checked').value;
+
+      let valid = true;
+      if (surname.length < 2) { document.getElementById('sub-surname-err').classList.remove('hidden'); valid = false; }
+      if (name.length < 2) { document.getElementById('sub-name-err').classList.remove('hidden'); valid = false; }
+      if (phone.length < 11) { document.getElementById('sub-phone-err').classList.remove('hidden'); valid = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('sub-email-err').classList.remove('hidden'); valid = false; }
+      if (!consent) { document.getElementById('sub-consent-err').classList.remove('hidden'); valid = false; }
+
+      if (!valid) return;
+
+      const btn = document.getElementById('sub-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Переходим к ЮKassa...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = 'Перейти к оплате (ЮKassa демо)';
+        document.getElementById('sub-form-container').classList.add('hidden');
+        document.getElementById('sub-success-container').classList.remove('hidden');
+        document.getElementById('sub-success-text').textContent =
+          `Семья ${surname}, тариф «${tier}» активирован (демо). Чек отправлен на ${email}, ссылка активации — в ${messenger}.`;
+      }, 750);
+    }
+
+    // ---------- LOCAL PHOTO LOADER (FOR REAL ARCHIVE PHOTOS) ----------
+    function handleLocalPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      // Revoke old URLs if any
+      uploadedPhotoUrls.forEach(url => URL.revokeObjectURL(url));
+      uploadedPhotoUrls = files.map(file => URL.createObjectURL(file));
+
+      // Distribute across all static photo-slots on page
+      const slots = document.querySelectorAll('[data-photo-slot]');
+      slots.forEach((slot, idx) => {
+        const url = uploadedPhotoUrls[idx % uploadedPhotoUrls.length];
+        slot.innerHTML = `<img src="${url}" alt="Фотография сообщества Дом Семейного Наследия" />`;
+      });
+
+      // Re-render gallery with real photos
+      renderGallery(activeGalleryTab);
+      showToast(`Загружено фотографий: ${files.length}. Все блоки сайта обновлены.`);
+    }
+
+    // ---------- TOAST ----------
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3200);
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderEvents('all');
+      renderGallery('mothers');
+      renderFaq();
+      renderFamilyTree();
+      renderInterviews();
+      renderTraditions();
+    });
+  </script>
+</body>
+</html>
